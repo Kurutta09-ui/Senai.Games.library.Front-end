@@ -1,0 +1,93 @@
+{
+  "info": {
+    "_postman_id": "7c2d1a6e-3b4f-4a52-9d1e-5f0a8b7c9e21",
+    "name": "API Jogos - mockapi.io",
+    "description": "Coleção com as 5 requisições usadas no projeto Minha Biblioteca de Jogos (recurso Jogos no mockapi.io).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Listar todos os jogos (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "Retorna todos os jogos. Aceita filtro por plataforma, por exemplo ?plataforma=PC.",
+        "url": {
+          "raw": "{{baseUrl}}/Jogos",
+          "host": ["{{baseUrl}}"],
+          "path": ["Jogos"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar jogo por id (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "Retorna um único jogo pelo id. Usado ao clicar em Editar. Troque o 1 pelo id de um jogo existente.",
+        "url": {
+          "raw": "{{baseUrl}}/Jogos/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["Jogos", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cadastrar jogo (POST)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Hollow Knight\",\n  \"plataforma\": \"PC\",\n  \"status\": \"Desejo\",\n  \"preco\": 46.99,\n  \"anoLancamento\": 2017,\n  \"nota\": 9.5\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "description": "Cria um novo jogo. O id é gerado pelo mockapi.io.",
+        "url": {
+          "raw": "{{baseUrl}}/Jogos",
+          "host": ["{{baseUrl}}"],
+          "path": ["Jogos"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Atualizar jogo (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Hollow Knight\",\n  \"plataforma\": \"PC\",\n  \"status\": \"Comprado\",\n  \"preco\": 46.99,\n  \"anoLancamento\": 2017,\n  \"nota\": 9.5\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "description": "Atualiza um jogo pelo id. Usado ao salvar a edição e ao comprar (status = Comprado). O mockapi.io não suporta PATCH.",
+        "url": {
+          "raw": "{{baseUrl}}/Jogos/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["Jogos", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Excluir jogo (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "description": "Remove o jogo com o id informado.",
+        "url": {
+          "raw": "{{baseUrl}}/Jogos/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["Jogos", "1"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "https://6b1635894dc1db2e1e172917.mockapi.io/api/v1", "type": "string" }
+  ]
+}

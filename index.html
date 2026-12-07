@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha Biblioteca de Jogos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Senai Games Biblioteca</h1>
+    <p>Cadastre, compre e acompanhe os jogos da sua coleção.</p>
+  </header>
+
+  <main class="layout">
+    <section class="painel" aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Novo jogo</h2>
+
+      <form id="form-jogo" novalidate>
+        <div class="campo">
+          <label for="nome">Nome do jogo</label>
+          <input type="text" id="nome" name="nome" placeholder="Ex.: Hollow Knight" required>
+        </div>
+
+        <div class="campo">
+          <label for="plataforma">Plataforma</label>
+          <select id="plataforma" name="plataforma" required>
+            <option value="">Selecione...</option>
+            <option>PC</option>
+            <option>PlayStation</option>
+            <option>Xbox</option>
+            <option>Nintendo Switch</option>
+            <option>Mobile</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="status">Status</label>
+          <select id="status" name="status" required>
+            <option value="">Selecione...</option>
+            <option>Desejo</option>
+            <option>Comprado</option>
+            <option>Jogando</option>
+            <option>Zerado</option>
+          </select>
+        </div>
+
+        <div class="duas-colunas">
+          <div class="campo">
+            <label for="preco">Preço (R$)</label>
+            <input type="number" id="preco" name="preco" min="0" step="0.01" placeholder="59.90" required>
+          </div>
+          <div class="campo">
+            <label for="anoLancamento">Ano de lançamento</label>
+            <input type="number" id="anoLancamento" name="anoLancamento" min="1970" max="2100" step="1" placeholder="2017" required>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="nota">Nota de 0 a 10 (opcional)</label>
+          <input type="number" id="nota" name="nota" min="0" max="10" step="0.1" placeholder="9.5">
+        </div>
+
+        <p id="erro-form" class="mensagem erro" role="alert" hidden></p>
+
+        <div class="acoes-form">
+          <button type="submit" id="btn-salvar" class="btn principal">Cadastrar jogo</button>
+          <button type="button" id="btn-cancelar" class="btn secundario" hidden>Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="painel" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Coleção</h2>
+
+      <div class="filtro">
+        <label for="filtro-plataforma">Filtrar por plataforma</label>
+        <select id="filtro-plataforma">
+          <option value="">Todas</option>
+          <option>PC</option>
+          <option>PlayStation</option>
+          <option>Xbox</option>
+          <option>Nintendo Switch</option>
+          <option>Mobile</option>
+        </select>
+        <button type="button" id="btn-filtrar" class="btn secundario">Filtrar</button>
+      </div>
+
+      <div class="resumo" aria-live="polite">
+        <div><span id="res-total">0</span><small>jogos listados</small></div>
+        <div><span id="res-gasto">R$ 0,00</span><small>total gasto (comprados, jogando e zerados)</small></div>
+        <div><span id="res-desejo">R$ 0,00</span><small>na lista de desejos</small></div>
+      </div>
+
+      <p id="msg-lista" class="mensagem" role="status"></p>
+
+      <ul id="lista-jogos" class="lista">
+        <li class="jogo">
+          <div class="jogo-info">
+            <h3>Hollow Knight</h3>
+            <p>PC · 2017 · R$ 46,99 · Nota 9,5</p>
+            <span class="selo">Comprado</span>
+          </div>
+          <div class="jogo-acoes">
+            <button type="button" class="btn secundario">Editar</button>
+            <button type="button" class="btn perigo">Excluir</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Projeto Individual · Técnico em Informática para Internet · Módulo II</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

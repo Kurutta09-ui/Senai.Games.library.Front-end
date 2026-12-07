@@ -1,0 +1,123 @@
+:root {
+  --fundo: #050806;
+  --painel: #0b130e;
+  --painel-2: #111d15;
+  --borda: #1f3a28;
+  --verde: #2ee27a;
+  --verde-escuro: #14803f;
+  --texto: #e6f3ea;
+  --texto-suave: #8fa898;
+  --erro: #ff6b6b;
+  --raio: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Chakra Petch", system-ui, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+.topo {
+  padding: 2.5rem 1.25rem 2rem;
+  border-bottom: 2px solid var(--verde);
+  background: linear-gradient(180deg, #0a1a10 0%, var(--fundo) 100%);
+  text-align: center;
+}
+.topo h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 3rem); color: var(--verde); letter-spacing: .02em; }
+.topo p { margin: .5rem 0 0; color: var(--texto-suave); }
+
+.layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 860px) {
+  .layout { grid-template-columns: 340px 1fr; align-items: start; }
+  .layout > section:first-child { position: sticky; top: 1rem; }
+}
+
+.painel {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1.25rem;
+}
+.painel h2 { margin: 0 0 1rem; font-size: 1.25rem; color: var(--verde); }
+
+.campo { display: flex; flex-direction: column; margin-bottom: .9rem; }
+.duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+label { font-size: .85rem; margin-bottom: .3rem; color: var(--texto-suave); }
+
+input, select {
+  font: inherit;
+  padding: .55rem .65rem;
+  background: var(--painel-2);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+}
+input::placeholder { color: #4d6556; }
+input:focus-visible, select:focus-visible, .btn:focus-visible {
+  outline: 2px solid var(--verde);
+  outline-offset: 2px;
+}
+input.invalido, select.invalido { border-color: var(--erro); }
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  padding: .55rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--verde);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.btn.principal { background: var(--verde); color: #04120a; }
+.btn.principal:hover { background: #5cf59a; }
+.btn.secundario { background: transparent; color: var(--verde); }
+.btn.secundario:hover { background: var(--painel-2); }
+.btn.perigo { background: transparent; color: var(--erro); border-color: var(--erro); }
+.btn.perigo:hover { background: #2a1010; }
+.btn[disabled] { opacity: .5; cursor: wait; }
+
+.acoes-form { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+.mensagem { margin: 0 0 .75rem; font-size: .9rem; color: var(--texto-suave); }
+.mensagem.erro { color: var(--erro); }
+.mensagem.erro:not([hidden]) { padding: .6rem .75rem; border: 1px solid var(--erro); border-radius: 6px; background: #1d0d0d; }
+
+.filtro { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem; margin-bottom: 1rem; }
+.filtro label { width: 100%; margin: 0; }
+.filtro select { flex: 1 1 160px; }
+
+.resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin-bottom: 1rem; }
+.resumo div { background: var(--painel-2); border: 1px solid var(--borda); border-radius: 6px; padding: .7rem .8rem; }
+.resumo span { display: block; font-size: 1.3rem; font-weight: 700; color: var(--verde); }
+.resumo small { color: var(--texto-suave); font-size: .75rem; }
+
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.jogo {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+  background: var(--painel-2);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--verde-escuro);
+  border-radius: 6px;
+  padding: .9rem 1rem;
+}
+.jogo h3 { margin: 0; font-size: 1.05rem; }
+.jogo p { margin: .15rem 0 .5rem; color: var(--texto-suave); font-size: .85rem; }
+.selo { display: inline-block; font-size: .75rem; font-weight: 600; padding: .15rem .6rem; border-radius: 99px; border: 1px solid var(--verde); color: var(--verde); }
+.selo.desejo { border-color: #c9a227; color: #e6c04a; }
+.jogo-acoes { display: flex; gap: .4rem; flex-wrap: wrap; }
+.jogo-acoes .btn { padding: .4rem .75rem; font-size: .85rem; }
+
+.rodape { text-align: center; padding: 1.5rem 1rem 2rem; color: var(--texto-suave); font-size: .85rem; border-top: 1px solid var(--borda); }
+
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
