@@ -42,7 +42,7 @@ Recurso no mockapi.io: **Jogos**
 Coleção do Postman em `docs/jogos.postman_collection.json`, com as 5 requisições (GET geral, GET por id, POST, PUT e DELETE). Ao importar, confira a variável `baseUrl`, que deve ser o endereço do projeto sem o nome do recurso:
 
 ```
-https://6b1635894dc1db2e1e172917.mockapi.io/api/v1
+https://6b1635894dc1db2e1e172917.mockapi.io/api/v1/Jogos
 ```
 
 ## Tecnologias
