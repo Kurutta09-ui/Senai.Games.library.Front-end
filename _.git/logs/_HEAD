@@ -1,6 +1,0 @@
-0000000000000000000000000000000000000000 19e5685e0585991c88ef6dfb0a38a53046b35bc9 Seu Nome <seu-email@exemplo.com> 1796615284 +0000	commit (initial): Define tema (jogos) e tabela de campos no README
-19e5685e0585991c88ef6dfb0a38a53046b35bc9 27eefb27657114d5b0f8542f23c6c2eb7b4234c1 Seu Nome <seu-email@exemplo.com> 1796615285 +0000	commit: Etapa 1: formulário e listagem em HTML semântico com CSS responsivo
-27eefb27657114d5b0f8542f23c6c2eb7b4234c1 44142db81fdb652249418e9c3bf749c84fed58f1 Seu Nome <seu-email@exemplo.com> 1796615285 +0000	commit: Lista os jogos da API (GET), filtra por plataforma e calcula o resumo
-44142db81fdb652249418e9c3bf749c84fed58f1 0d8d1de25408f5bc756f8a9a4e734571c84f1af2 Seu Nome <seu-email@exemplo.com> 1796615286 +0000	commit: Cadastro com validação (POST), edição (GET por id + PUT), comprar e excluir (DELETE)
-0d8d1de25408f5bc756f8a9a4e734571c84f1af2 8712044a6981073857763eb5fd98f9c1b385495e Seu Nome <seu-email@exemplo.com> 1796615286 +0000	commit: Etapa 3: coleção do Postman com as 5 requisições
-8712044a6981073857763eb5fd98f9c1b385495e da9e5610e96fabf007ab25e2bbcfcb4b81d75edf Seu Nome <seu-email@exemplo.com> 1796615286 +0000	commit: README: instruções de configuração e funcionalidades
